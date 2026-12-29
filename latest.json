@@ -1,0 +1,15 @@
+{
+  "version": "0.1.1",
+  "tag": "v0.1.1",
+  "publishedAt": "2026-12-29T02:31:35Z",
+  "mac": {
+    "name": "lylespace-0.1.1-arm64.dmg",
+    "size": 164921388,
+    "url": "https://github.com/yaChen920213/lylespace-releases/releases/download/v0.1.1/lylespace-0.1.1-arm64.dmg"
+  },
+  "win": {
+    "name": "lylespace-0.1.1-x64.exe",
+    "size": 144274987,
+    "url": "https://github.com/yaChen920213/lylespace-releases/releases/download/v0.1.1/lylespace-0.1.1-x64.exe"
+  }
+}

@@ -44,9 +44,7 @@
       margin: 0 auto;
       padding: 64px 24px 80px;
     }
-    .header {
-      margin-bottom: 36px;
-    }
+    .header { margin-bottom: 36px; }
     .brand {
       display: flex;
       align-items: baseline;
@@ -70,20 +68,14 @@
       font-weight: 500;
       color: var(--muted);
     }
-    .subtitle {
-      margin: 0;
-      font-size: 15px;
-      color: var(--muted);
-    }
+    .subtitle { margin: 0; font-size: 15px; color: var(--muted); }
     .cards {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 16px;
       margin-bottom: 28px;
     }
-    @media (max-width: 620px) {
-      .cards { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 620px) { .cards { grid-template-columns: 1fr; } }
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -91,7 +83,7 @@
       padding: 22px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
     .card-top {
       display: flex;
@@ -99,15 +91,8 @@
       justify-content: space-between;
       gap: 8px;
     }
-    .os-title {
-      font-size: 16px;
-      font-weight: 600;
-    }
-    .os-sub {
-      font-size: 13px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
+    .os-title { font-size: 16px; font-weight: 600; }
+    .os-sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
     .rec-tag {
       display: none;
       font-size: 11px;
@@ -141,16 +126,21 @@
       border-color: var(--accent);
     }
     .card.recommended .btn:hover { opacity: 0.88; }
-    .btn.disabled {
-      pointer-events: none;
-      opacity: 0.48;
-    }
-    .file-meta {
+    .meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
       font-size: 12px;
       color: var(--faint);
       font-variant-numeric: tabular-nums;
-      min-height: 18px;
     }
+    .mirror-link {
+      color: var(--muted);
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+    .mirror-link:hover { text-decoration: underline; }
     .guide {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -158,32 +148,12 @@
       padding: 22px 24px;
       margin-bottom: 20px;
     }
-    .guide h2 {
-      margin: 0 0 14px;
-      font-size: 15px;
-      font-weight: 600;
-    }
-    .step-block {
-      padding: 12px 0;
-      border-top: 1px solid var(--border);
-    }
-    .step-block:first-of-type {
-      border-top: none;
-      padding-top: 0;
-    }
-    .step-block:last-of-type {
-      padding-bottom: 0;
-    }
-    .step-title {
-      font-size: 14px;
-      font-weight: 500;
-      margin-bottom: 6px;
-    }
-    .step-desc {
-      margin: 0;
-      font-size: 13px;
-      color: var(--muted);
-    }
+    .guide h2 { margin: 0 0 14px; font-size: 15px; font-weight: 600; }
+    .step-block { padding: 12px 0; border-top: 1px solid var(--border); }
+    .step-block:first-of-type { border-top: none; padding-top: 0; }
+    .step-block:last-of-type { padding-bottom: 0; }
+    .step-title { font-size: 14px; font-weight: 500; margin-bottom: 6px; }
+    .step-desc { margin: 0; font-size: 13px; color: var(--muted); }
     .cmd-row {
       margin-top: 10px;
       display: flex;
@@ -219,21 +189,8 @@
       font-size: 12.5px;
       color: var(--faint);
     }
-    .footer a {
-      color: var(--muted);
-      text-decoration: none;
-    }
+    .footer a { color: var(--muted); text-decoration: none; }
     .footer a:hover { text-decoration: underline; }
-    .notice {
-      display: none;
-      margin-bottom: 20px;
-      padding: 12px 16px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      font-size: 13px;
-      color: var(--muted);
-    }
   </style>
 </head>
 <body>
@@ -241,12 +198,10 @@
     <header class="header">
       <div class="brand">
         <h1>lyle（方屿）</h1>
-        <span class="badge" id="version-badge">加载版本中…</span>
+        <span class="badge" id="version-badge">v0.1.1</span>
       </div>
       <p class="subtitle">Local-First AI-Native Spatial Workspace · 选择你的电脑系统直接下载安装</p>
     </header>
-
-    <div class="notice" id="status-notice"></div>
 
     <section class="cards">
       <article class="card" id="card-mac">
@@ -257,8 +212,11 @@
           </div>
           <span class="rec-tag">当前系统</span>
         </div>
-        <a class="btn disabled" id="btn-mac" href="#">正在获取 Mac 安装包…</a>
-        <div class="file-meta" id="meta-mac">安装包格式：.dmg（打开后拖入应用程序）</div>
+        <a class="btn" id="btn-mac" href="https://github.com/yaChen920213/lylespace-releases/releases/download/v0.1.1/lylespace-0.1.1-arm64.dmg">下载 macOS 版 (.dmg)</a>
+        <div class="meta-row">
+          <span id="meta-mac">lylespace-0.1.1-arm64.dmg · 157.3 MB</span>
+          <a class="mirror-link" id="mirror-mac" href="https://gh-proxy.com/https://github.com/yaChen920213/lylespace-releases/releases/download/v0.1.1/lylespace-0.1.1-arm64.dmg">国内加速</a>
+        </div>
       </article>
 
       <article class="card" id="card-win">
@@ -269,8 +227,11 @@
           </div>
           <span class="rec-tag">当前系统</span>
         </div>
-        <a class="btn disabled" id="btn-win" href="#">正在获取 Windows 安装包…</a>
-        <div class="file-meta" id="meta-win">安装包格式：.exe（双击一键安装并启动）</div>
+        <a class="btn" id="btn-win" href="https://github.com/yaChen920213/lylespace-releases/releases/download/v0.1.1/lylespace-0.1.1-x64.exe">下载 Windows 版 (.exe)</a>
+        <div class="meta-row">
+          <span id="meta-win">lylespace-0.1.1-x64.exe · 137.6 MB</span>
+          <a class="mirror-link" id="mirror-win" href="https://gh-proxy.com/https://github.com/yaChen920213/lylespace-releases/releases/download/v0.1.1/lylespace-0.1.1-x64.exe">国内加速</a>
+        </div>
       </article>
     </section>
 
@@ -304,7 +265,6 @@
   </main>
 
   <script>
-    const REPO = "yaChen920213/lylespace-releases";
     const ua = navigator.userAgent || "";
     const isMac = /Macintosh|Mac OS X/i.test(ua);
     const isWin = /Windows/i.test(ua);
@@ -323,57 +283,31 @@
     });
 
     function fmtSize(bytes) {
-      if (!bytes) return "";
-      return (bytes / (1024 * 1024)).toFixed(1) + " MB";
+      return bytes ? (bytes / (1024 * 1024)).toFixed(1) + " MB" : "";
     }
 
+    // 读取同源静态 latest.json（由发布流水线自动更新，零 API 限流、零外部依赖）
     async function loadLatest() {
-      const badge = document.getElementById("version-badge");
-      const notice = document.getElementById("status-notice");
-      const btnMac = document.getElementById("btn-mac");
-      const btnWin = document.getElementById("btn-win");
-      const metaMac = document.getElementById("meta-mac");
-      const metaWin = document.getElementById("meta-win");
-      const pubEl = document.getElementById("published-at");
-
       try {
-        const res = await fetch("https://api.github.com/repos/" + REPO + "/releases/latest");
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        const rel = await res.json();
-        badge.textContent = rel.tag_name || "最新版";
-        if (rel.published_at) {
-          const d = new Date(rel.published_at);
-          pubEl.textContent = "发布时间：" + d.toLocaleDateString("zh-CN");
+        const res = await fetch("./latest.json?t=" + Math.floor(Date.now() / 60000));
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data.tag) document.getElementById("version-badge").textContent = data.tag;
+        if (data.publishedAt) {
+          document.getElementById("published-at").textContent =
+            "发布时间：" + new Date(data.publishedAt).toLocaleDateString("zh-CN");
         }
-
-        const assets = Array.isArray(rel.assets) ? rel.assets : [];
-        const dmg = assets.find((a) => a.name.endsWith(".dmg"));
-        const exe = assets.find((a) => a.name.endsWith(".exe"));
-
-        if (dmg) {
-          btnMac.href = dmg.browser_download_url;
-          btnMac.textContent = "下载 macOS 版 (.dmg)";
-          btnMac.classList.remove("disabled");
-          metaMac.textContent = dmg.name + " · " + fmtSize(dmg.size);
-        } else {
-          btnMac.textContent = "macOS 版本构建中…";
+        if (data.mac && data.mac.url) {
+          document.getElementById("btn-mac").href = data.mac.url;
+          document.getElementById("mirror-mac").href = "https://gh-proxy.com/" + data.mac.url;
+          document.getElementById("meta-mac").textContent = data.mac.name + (data.mac.size ? " · " + fmtSize(data.mac.size) : "");
         }
-
-        if (exe) {
-          btnWin.href = exe.browser_download_url;
-          btnWin.textContent = "下载 Windows 版 (.exe)";
-          btnWin.classList.remove("disabled");
-          metaWin.textContent = exe.name + " · " + fmtSize(exe.size);
-        } else {
-          btnWin.textContent = "Windows 版本构建中…";
+        if (data.win && data.win.url) {
+          document.getElementById("btn-win").href = data.win.url;
+          document.getElementById("mirror-win").href = "https://gh-proxy.com/" + data.win.url;
+          document.getElementById("meta-win").textContent = data.win.name + (data.win.size ? " · " + fmtSize(data.win.size) : "");
         }
-      } catch (err) {
-        badge.textContent = "版本发布中";
-        notice.style.display = "block";
-        notice.innerHTML = "首版安装包正在打包上传，请稍后刷新页面，或直接前往 <a href=\"https://github.com/" + REPO + "/releases\">Releases 页面</a> 查看。";
-        btnMac.textContent = "等待首版发布";
-        btnWin.textContent = "等待首版发布";
-      }
+      } catch {}
     }
     loadLatest();
   </script>
